@@ -1,0 +1,15 @@
+/build*/
+*.bin
+*.iq8
+*.iq16
+!/tests/data/*.iq16
+*.csv
+*.log
+*.exe
+*.dll
+*.a
+*.o
+*.obj
+__pycache__/
+*.pyc
+/captures/
