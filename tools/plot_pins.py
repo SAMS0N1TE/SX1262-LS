@@ -11,8 +11,8 @@ def text(x, y, s, size=13, colour=MUTED, weight=400, anchor="start"):
     out.append(f'<text x="{x}" y="{y}" font-size="{size}" font-weight="{weight}" text-anchor="{anchor}" fill="{colour}">{s}</text>')
 
 
-text(30, 34, "0x0587 = 0xE4: the sign of I and Q on two SPI pins", 19, INK, 600)
-text(30, 56, "BUSY is a 16 MHz clock. MISO is I while it is high and Q while it is low.")
+text(30, 34, "0x0587 = 0xE4: I and Q sign bits on two SPI pins", 19, INK, 600)
+text(30, 56, "BUSY is a 16 MHz clock. MISO carries I on the high phase and Q on the low phase.")
 left, half, high = 110, 46, 34
 signs = [(1, 0)] * 3 + [(0, 0)] * 3 + [(0, 1)] * 2      # a few clocks of three pairs
 for name, y in (("BUSY", 92), ("MISO", 152)):
@@ -26,9 +26,9 @@ for i, q in signs:
         text(at + half / 2, 174, f"{letter} {'+' if level else '-'}", 13, "#fff" if level else INK, 600, "middle")
     x += 2 * half
 out.append(f'<path d="{" ".join(clock)}" fill="none" stroke="{INK}" stroke-width="2"/>')
-text(left, 208, "Filled is a positive sign. A new pair comes every 1 us (467 kHz filter) or 4 us (117 kHz); fewer clocks are drawn.", 12)
-steps = (("Sample", "both pins", "10 MS/s"), ("Vote", "twenty to a pair", "500 kS/s"), ("Mix", "62.5 kHz up", "500 kS/s"),
-         ("Filter", "64 taps, 1 in 4", "125 kS/s"), ("Undo limiter", "level from share", "125 kS/s"))
+text(left, 208, "Solid = positive sign. I/Q updates every 1 us (467 kHz filter) or 4 us (117 kHz). Clock not to scale.", 12)
+steps = (("Sample", "both pins", "10 MS/s"), ("Majority vote", "20 samples per pair", "500 kS/s"), ("Mix", "62.5 kHz offset", "500 kS/s"),
+         ("Filter", "64-tap FIR, /4", "125 kS/s"), ("Recover level", "in-band power ratio", "125 kS/s"))
 wide, gap = 152, 25
 for n, (a, b, c) in enumerate(steps):
     x = 30 + n * (wide + gap)

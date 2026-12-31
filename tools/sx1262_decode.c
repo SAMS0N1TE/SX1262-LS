@@ -1,4 +1,4 @@
-/* Photographs of MISO and BUSY into 16-bit I/Q: sx1262_decode wide|narrow < photos > iq16 */
+/* Converts MISO/BUSY pin samples to 16-bit I/Q: sx1262_decode wide|narrow < pins > iq16 */
 #include <stdio.h>
 #include <string.h>
 #ifdef _WIN32
@@ -15,7 +15,7 @@ int main(int argc, char **argv)
     static uint8_t in[SX_NARROW_BYTES * 256];
     static int16_t out[2 * 512];
     if (argc != 2 || (strcmp(argv[1], "wide") && strcmp(argv[1], "narrow"))) {
-        fputs("usage: sx1262_decode wide|narrow < photos > iq16\n", stderr);
+        fputs("usage: sx1262_decode wide|narrow < pins > iq16\n", stderr);
         return 2;
     }
 #ifdef _WIN32

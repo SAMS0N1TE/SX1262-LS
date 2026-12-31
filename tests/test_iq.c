@@ -1,4 +1,4 @@
-/* sx1262_iq.c against a chip made of its register 0x0587. */
+/* sx1262_iq.c against a simulated register 0x0587. */
 #include <stdbool.h>
 #include <stdint.h>
 #include <string.h>
@@ -26,14 +26,14 @@ int main(void)
     reg = 0xE1;
     CHECK(!sx1262_iq_tune(&s, 149999999, true) && !sx1262_iq_tune(&s, 960000001, false));
     CHECK(sx1262_iq_tune(&s, 433920000, true));
-    /* 433.8575 MHz, the wide filter, receive without end. */
+    /* 433.8575 MHz, wide filter, continuous receive. */
     static const uint8_t want[] = { 0x80, 0, 0x8A, 0, 0x86, 0x1B, 0x1D, 0xB8, 0x51, 0x8B, 0x03, 0x41, 0x55, 0, 0x09, 0, 0x09, 0xD5,
                                     0x8C, 0, 32, 0, 32, 0, 0, 16, 1, 0, 0x02, 0xFF, 0xFF, 0x82, 0xFF, 0xFF, 0xFF };
     CHECK(logged == sizeof want && !memcmp(log_bytes, want, sizeof want));
     CHECK(sx1262_iq_on(&s) && reg == 0xE4);
-    CHECK(!sx1262_iq_tune(&s, 433920000, true));     /* BUSY is a clock now */
+    CHECK(!sx1262_iq_tune(&s, 433920000, true));     /* BUSY carries the clock */
     CHECK(sx1262_iq_off(&s) && reg == 0xE1 && !resets && !busy_waits_while_on);
-    /* A chip that does not give the pins back is reset. */
+    /* The chip is reset if the pins cannot be restored. */
     CHECK(sx1262_iq_on(&s));
     stuck = true;
     CHECK(!sx1262_iq_off(&s) && resets == 1);

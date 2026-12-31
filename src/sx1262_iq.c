@@ -19,7 +19,7 @@ bool sx1262_iq_tune(sx1262_iq_t *s, uint32_t hz, bool wide)
     const uint32_t steps = (uint32_t)(((uint64_t)tune << 25) / 32000000u);
     const uint8_t standby[] = { SET_STANDBY, 0 }, gfsk[] = { SET_PACKET_TYPE, 0 };
     const uint8_t freq[] = { SET_RF_FREQUENCY, (uint8_t)(steps >> 24), (uint8_t)(steps >> 16), (uint8_t)(steps >> 8), (uint8_t)steps };
-    /* Only the filter matters to the signs. */
+    /* Only the filter bandwidth affects the I/Q output. */
     const uint8_t modulation[] = { SET_MODULATION, 0x03, 0x41, 0x55, 0, wide ? FILTER_467K : FILTER_117K, 0, 0x09, 0xD5 };
     const uint8_t packet[] = { SET_PACKET, 0, 32, 0, 32, 0, 0, 16, 1, 0 };
     const uint8_t clear[] = { CLEAR_IRQ, 0xFF, 0xFF }, rx[] = { SET_RX, 0xFF, 0xFF, 0xFF };
@@ -28,7 +28,7 @@ bool sx1262_iq_tune(sx1262_iq_t *s, uint32_t hz, bool wide)
            send(s, rx, sizeof rx);
 }
 
-/* No wait for BUSY in here: it may be a clock. */
+/* Must not poll BUSY: it may be carrying the clock. */
 static bool mux(sx1262_iq_t *s, uint8_t value)
 {
     const uint8_t tx[] = { WRITE_REGISTER, 0x05, 0x87, value };

@@ -30,7 +30,7 @@ void sx_narrow_block(sx_narrow_t *s, const uint8_t *p, int16_t *out, unsigned pa
             const int mixed[2] = { i * c + q * n, q * c - i * n };
             for (unsigned a = 0; a < 2; a++) {
                 int32_t *sum = s->sum[a];
-                /* The integrators wrap; the combs undo it. */
+                /* Integrator overflow cancels in the comb stages. */
                 sum[0] = (int32_t)((uint32_t)sum[0] + (uint32_t)mixed[a]);
                 sum[1] = (int32_t)((uint32_t)sum[1] + (uint32_t)sum[0]);
                 sum[2] = (int32_t)((uint32_t)sum[2] + (uint32_t)sum[1]);

@@ -1,6 +1,6 @@
-"""Undoing the limiter: a carrier's level after sx1262_wide.c's method, against a linear receiver.
+"""Amplitude recovery as in sx1262_wide.c, compared with a linear receiver.
 
-Float version of sx_wide_block without the photographs. Levels in a 512-point
+Floating-point version of sx_wide_block without the pin sampling. Levels in a 512-point
 FFT bin, relative to the noise in the same bin.
 """
 import numpy as np
@@ -42,7 +42,7 @@ def spectrum(z, n=512):
 
 
 def run(snr_db, seed=1, ms=200):
-    """Carrier 5 kHz off the middle, SNR in the 467 kHz filter: its height in dB, linear, signs, rebuilt."""
+    """Spectral level in dB of a carrier 5 kHz off center: linear, one-bit, recovered. SNR is in 467 kHz."""
     n = FS * ms // 1000
     s = 10 ** (snr_db / 20) * np.exp(2j * np.pi * 5000 * np.arange(n) / FS)
     linear = channel(s, ms, np.random.default_rng(seed), False)
@@ -51,8 +51,8 @@ def run(snr_db, seed=1, ms=200):
 
 
 if __name__ == "__main__":
-    print("Carrier's line, dB. SNR is in the whole 467 kHz filter")
-    print("   SNR   linear   signs   rebuilt")
+    print("Carrier level, dB. SNR is in the 467 kHz filter")
+    print("   SNR   linear one-bit recovered")
     for snr in range(-15, 28, 3):
         print(f"  {snr:4d}   {run(snr)[0]:6.1f}  {run(snr)[1]:6.1f}    {run(snr)[2]:6.1f}")
     n = FS // 5

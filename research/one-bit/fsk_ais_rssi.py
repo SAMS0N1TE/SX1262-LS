@@ -1,4 +1,4 @@
-"""Bit errors of FSK from signs, two AIS channels at once, and AM from power readings."""
+"""Bit error rate of FSK from one-bit I/Q, two simultaneous AIS channels, and AM from RSSI."""
 import numpy as np
 from onebit import FS, convolve, fir, noise, shift, sign
 
@@ -33,7 +33,7 @@ def sweep(name, baud, deviation, gauss, width, snrs, count):
             x = shift(fsk(bits, baud, deviation, gauss), 15625) * np.sqrt(10 ** (snr / 10) * width / bandwidth)
             x = x + noise(rng, len(x), bandwidth)
             row.append((errors(x, 15625, bits, baud, channel), errors(sign(x), 15625, bits, baud, channel)))
-        print(f"  SNR {snr:2d} dB   linear {row[0][0]:5.2f} %   signs " +
+        print(f"  SNR {snr:2d} dB   linear {row[0][0]:5.2f} %   one-bit " +
               "   ".join(f"{b / 1e3:.0f} kHz {r[1]:5.2f} %" for b, r in zip(filters, row)))
 
 
@@ -46,8 +46,8 @@ for apart in (0, 3, 6, 10, 20):
     strong, weak = rng.integers(0, 2, 9600), rng.integers(0, 2, 9600)
     a, b = fsk(strong, 9600, 2400, .4), fsk(weak, 9600, 2400, .4)
     x = np.sqrt(10 ** 2.5 * 14000 / 117300) * (10 ** (apart / 20) * shift(a, -25000) + shift(b, 25000)) + noise(rng, len(a), 117300)
-    print(f"  {apart:2d} dB weaker   linear {errors(x, 25000, weak, 9600, channel):5.2f} %   signs {errors(sign(x), 25000, weak, 9600, channel):5.2f} %"
-          f"   stronger ship, signs {errors(sign(x), -25000, strong, 9600, channel):5.2f} %")
+    print(f"  {apart:2d} dB weaker   linear {errors(x, 25000, weak, 9600, channel):5.2f} %   one-bit {errors(sign(x), 25000, weak, 9600, channel):5.2f} %"
+          f"   stronger signal, one-bit {errors(sign(x), -25000, strong, 9600, channel):5.2f} %")
 
 print("AM from power readings (0x08BE): 9.7 kHz filter, 32 k readings/s, 1 kHz tone 60 %, audio SINAD in dB")
 t = np.arange(FS) / FS

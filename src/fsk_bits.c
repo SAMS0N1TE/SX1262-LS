@@ -9,7 +9,7 @@ bool fsk_bits_init(fsk_bits_t *s, uint32_t rate, uint32_t bitrate, uint32_t dev,
 {
     memset(s, 0, sizeof(*s));
     if (!bitrate || rate < bitrate * 5 / 2 || rate > bitrate * 20) return false;
-    /* Carson's half width and a little for the crystals, inside the stream. */
+    /* Half the Carson bandwidth plus crystal tolerance, limited by the sample rate. */
     float cut = 1.2f * ((float)dev + bitrate * 0.5f) + 2000.0f;
     if (cut > rate * 0.45f) cut = rate * 0.45f;
     float sum = 0;
@@ -24,7 +24,7 @@ bool fsk_bits_init(fsk_bits_t *s, uint32_t rate, uint32_t bitrate, uint32_t dev,
     if (!s->box_n) s->box_n = 1;
     if (s->box_n > FSK_BITS_BOX) s->box_n = FSK_BITS_BOX;
     s->step = (float)bitrate / rate;
-    s->slow = s->step / 48;                       /* the offset settles over some 48 bits */
+    s->slow = s->step / 48;                       /* offset loop time constant: 48 bits */
     s->sync = sync; s->out = out; s->ctx = ctx;
     return true;
 }
@@ -71,7 +71,7 @@ void fsk_bits_feed(fsk_bits_t *s, const int16_t *pairs, int n)
         }
         const float d = atan2f(s->prev_i * b - s->prev_q * a, s->prev_i * a + s->prev_q * b);
         s->prev_i = a; s->prev_q = b;
-        /* Summed over most of a bit; the ring's total is made afresh once a turn. */
+        /* Moving average over most of a bit; the sum is recomputed once per wrap. */
         s->sum += d - s->box[s->box_at];
         s->box[s->box_at] = d;
         if (++s->box_at == s->box_n) {
@@ -81,7 +81,7 @@ void fsk_bits_feed(fsk_bits_t *s, const int16_t *pairs, int n)
         const float level = s->sum / s->box_n;
         s->mean += (s->framed ? s->slow / 4 : s->slow) * (level - s->mean);
         const float v = level - s->mean;
-        /* The clock follows where the signal crossed zero between two samples. */
+        /* Clock recovery from interpolated zero crossings. */
         if ((v >= 0) != (s->last >= 0)) {
             const float back = v / (v - s->last);              /* samples since the crossing */
             float err = s->phase - back * s->step;

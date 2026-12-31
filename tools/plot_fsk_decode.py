@@ -55,8 +55,8 @@ def style(ax, title):
 
 
 fig.text(.075, .95, "SX1262-LS  /  PACKET DECODE", color=accent, fontsize=12, weight="bold")
-fig.text(.075, .885, "2-FSK from signs.", fontsize=34, weight="bold")
-fig.text(.075, .842, f"{baud:.0f} baud  |  {(hi - lo) / 1e3:.1f} kHz tone spacing  |  own test packet, read byte for byte", color=muted, fontsize=13)
+fig.text(.075, .885, "2-FSK from one-bit I/Q", fontsize=34, weight="bold")
+fig.text(.075, .842, f"{baud:.0f} baud  |  {(hi - lo) / 1e3:.1f} kHz tone spacing  |  test packet, all bytes decoded", color=muted, fontsize=13)
 fig.text(.90, .95, "433.92 MHz", ha="right", fontsize=17, weight="bold")
 fig.text(.90, .91, f"{fs / 1e3:.0f} ksample/s  |  {len(x) / fs * 1e3:.0f} ms captured", ha="right", color=muted, fontsize=12)
 
@@ -103,7 +103,7 @@ w.set(xlim=(t_ms[l], t_ms[r]), ylim=(-30, 30), xlabel="Time into recording (ms)"
 w.grid(False)
 cb = fig.colorbar(im, cax=fig.add_axes([.915, .07, .012, .19]), ticks=[-50, -25, 0])
 cb.set_label("Relative power (dB)")
-fig.text(.075, .025, "SIGN I/Q  /  LIMITER UNDONE  /  QUADRATURE DISCRIMINATOR", color=accent, fontsize=10)
+fig.text(.075, .025, "ONE-BIT I/Q  /  AMPLITUDE RECOVERY  /  QUADRATURE DISCRIMINATOR", color=accent, fontsize=10)
 fig.text(.90, .025, "Level relative to noise", ha="right", color=muted, fontsize=10)
 fig.savefig(out, dpi=120)
 print(bits[k:k + 96], data, "->", out)

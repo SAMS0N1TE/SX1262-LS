@@ -1,4 +1,4 @@
-/* sx1262_narrow.c with the same model of the pins as test_wide.c. */
+/* sx1262_narrow.c with the same pin model as test_wide.c. */
 #include <math.h>
 #include <stdint.h>
 #include <string.h>
@@ -7,7 +7,7 @@
 
 #define PI 3.14159265358979
 enum { PAIRS = 2048, SKIP = 32 };
-static uint8_t photo[PAIRS * SX_NARROW_BYTES];
+static uint8_t pins[PAIRS * SX_NARROW_BYTES];
 static int16_t out[PAIRS * 2];
 
 static double level(double hz)
@@ -24,17 +24,17 @@ int main(void)
 {
     static const double AT[] = { -6000, -2400, 0, 1000, 6000 };
     for (unsigned k = 0; k < sizeof AT / sizeof AT[0]; k++) {
-        memset(photo, 0, sizeof photo);
-        for (long n = 0; n < (long)sizeof photo * 4; n++) {
+        memset(pins, 0, sizeof pins);
+        for (long n = 0; n < (long)sizeof pins * 4; n++) {
             const double t = n / 5e6, p = 2 * PI * (AT[k] - SX_NARROW_OFFSET) * floor(t * 250e3) / 250e3, b = t * 16e6;
             const int busy = b - floor(b) < 0.5;
-            photo[n / 4] |= (uint8_t)(((busy ? cos(p) > 0 : sin(p) > 0) | busy << 1) << (n % 4 * 2));
+            pins[n / 4] |= (uint8_t)(((busy ? cos(p) > 0 : sin(p) > 0) | busy << 1) << (n % 4 * 2));
         }
         static sx_narrow_t s;
         sx_narrow_init(&s);
         for (unsigned at = 0, step = 32; at < PAIRS; at += step, step = step == 32 ? 96 : 32) {
             if (step > PAIRS - at) step = PAIRS - at;
-            sx_narrow_block(&s, photo + at * SX_NARROW_BYTES, out + 2 * at, step);
+            sx_narrow_block(&s, pins + at * SX_NARROW_BYTES, out + 2 * at, step);
         }
         const double in = level(AT[k]);
         CHECK(in > 3000);

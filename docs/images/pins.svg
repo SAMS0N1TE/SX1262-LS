@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 400" font-family="Segoe UI, Arial, sans-serif">
 <rect width="920" height="400" fill="#fcfcfb"/>
-<text x="30" y="34" font-size="19" font-weight="600" text-anchor="start" fill="#0b0b0b">0x0587 = 0xE4: the sign of I and Q on two SPI pins</text>
-<text x="30" y="56" font-size="13" font-weight="400" text-anchor="start" fill="#52514e">BUSY is a 16 MHz clock. MISO is I while it is high and Q while it is low.</text>
+<text x="30" y="34" font-size="19" font-weight="600" text-anchor="start" fill="#0b0b0b">0x0587 = 0xE4: I and Q sign bits on two SPI pins</text>
+<text x="30" y="56" font-size="13" font-weight="400" text-anchor="start" fill="#52514e">BUSY is a 16 MHz clock. MISO carries I on the high phase and Q on the low phase.</text>
 <text x="30" y="115" font-size="14" font-weight="600" text-anchor="start" fill="#0b0b0b">BUSY</text>
 <text x="30" y="175" font-size="14" font-weight="600" text-anchor="start" fill="#0b0b0b">MISO</text>
 <rect x="110" y="152" width="46" height="34" fill="#2a78d6" fill-opacity="0.85" stroke="#fcfcfb"/>
@@ -37,7 +37,7 @@
 <rect x="800" y="152" width="46" height="34" fill="#eb6834" fill-opacity="0.85" stroke="#fcfcfb"/>
 <text x="823.0" y="174" font-size="13" font-weight="600" text-anchor="middle" fill="#fff">Q +</text>
 <path d="M110 126 V92 H156 V126 H202 V92 H248 V126 H294 V92 H340 V126 H386 V92 H432 V126 H478 V92 H524 V126 H570 V92 H616 V126 H662 V92 H708 V126 H754 V92 H800 V126 H846" fill="none" stroke="#0b0b0b" stroke-width="2"/>
-<text x="110" y="208" font-size="12" font-weight="400" text-anchor="start" fill="#52514e">Filled is a positive sign. A new pair comes every 1 us (467 kHz filter) or 4 us (117 kHz); fewer clocks are drawn.</text>
+<text x="110" y="208" font-size="12" font-weight="400" text-anchor="start" fill="#52514e">Solid = positive sign. I/Q updates every 1 us (467 kHz filter) or 4 us (117 kHz). Clock not to scale.</text>
 <rect x="30" y="252" width="152" height="104" rx="4" fill="#fff" stroke="#c9c8c0"/>
 <rect x="30" y="252" width="152" height="5" rx="2" fill="#2a78d6"/>
 <text x="44" y="284" font-size="16" font-weight="600" text-anchor="start" fill="#0b0b0b">Sample</text>
@@ -45,26 +45,26 @@
 <text x="44" y="340" font-size="14" font-weight="600" text-anchor="start" fill="#0b0b0b">10 MS/s</text>
 <rect x="207" y="252" width="152" height="104" rx="4" fill="#fff" stroke="#c9c8c0"/>
 <rect x="207" y="252" width="152" height="5" rx="2" fill="#2a78d6"/>
-<text x="221" y="284" font-size="16" font-weight="600" text-anchor="start" fill="#0b0b0b">Vote</text>
-<text x="221" y="307" font-size="13" font-weight="400" text-anchor="start" fill="#52514e">twenty to a pair</text>
+<text x="221" y="284" font-size="16" font-weight="600" text-anchor="start" fill="#0b0b0b">Majority vote</text>
+<text x="221" y="307" font-size="13" font-weight="400" text-anchor="start" fill="#52514e">20 samples per pair</text>
 <text x="221" y="340" font-size="14" font-weight="600" text-anchor="start" fill="#0b0b0b">500 kS/s</text>
 <path d="M186 304 H201 m-6 -5 l6 5 l-6 5" fill="none" stroke="#52514e" stroke-width="1.6"/>
 <rect x="384" y="252" width="152" height="104" rx="4" fill="#fff" stroke="#c9c8c0"/>
 <rect x="384" y="252" width="152" height="5" rx="2" fill="#2a78d6"/>
 <text x="398" y="284" font-size="16" font-weight="600" text-anchor="start" fill="#0b0b0b">Mix</text>
-<text x="398" y="307" font-size="13" font-weight="400" text-anchor="start" fill="#52514e">62.5 kHz up</text>
+<text x="398" y="307" font-size="13" font-weight="400" text-anchor="start" fill="#52514e">62.5 kHz offset</text>
 <text x="398" y="340" font-size="14" font-weight="600" text-anchor="start" fill="#0b0b0b">500 kS/s</text>
 <path d="M363 304 H378 m-6 -5 l6 5 l-6 5" fill="none" stroke="#52514e" stroke-width="1.6"/>
 <rect x="561" y="252" width="152" height="104" rx="4" fill="#fff" stroke="#c9c8c0"/>
 <rect x="561" y="252" width="152" height="5" rx="2" fill="#2a78d6"/>
 <text x="575" y="284" font-size="16" font-weight="600" text-anchor="start" fill="#0b0b0b">Filter</text>
-<text x="575" y="307" font-size="13" font-weight="400" text-anchor="start" fill="#52514e">64 taps, 1 in 4</text>
+<text x="575" y="307" font-size="13" font-weight="400" text-anchor="start" fill="#52514e">64-tap FIR, /4</text>
 <text x="575" y="340" font-size="14" font-weight="600" text-anchor="start" fill="#0b0b0b">125 kS/s</text>
 <path d="M540 304 H555 m-6 -5 l6 5 l-6 5" fill="none" stroke="#52514e" stroke-width="1.6"/>
 <rect x="738" y="252" width="152" height="104" rx="4" fill="#fff" stroke="#c9c8c0"/>
 <rect x="738" y="252" width="152" height="5" rx="2" fill="#eb6834"/>
-<text x="752" y="284" font-size="16" font-weight="600" text-anchor="start" fill="#0b0b0b">Undo limiter</text>
-<text x="752" y="307" font-size="13" font-weight="400" text-anchor="start" fill="#52514e">level from share</text>
+<text x="752" y="284" font-size="16" font-weight="600" text-anchor="start" fill="#0b0b0b">Recover level</text>
+<text x="752" y="307" font-size="13" font-weight="400" text-anchor="start" fill="#52514e">in-band power ratio</text>
 <text x="752" y="340" font-size="14" font-weight="600" text-anchor="start" fill="#0b0b0b">125 kS/s</text>
 <path d="M717 304 H732 m-6 -5 l6 5 l-6 5" fill="none" stroke="#52514e" stroke-width="1.6"/>
 <text x="30" y="380" font-size="12" font-weight="400" text-anchor="start" fill="#52514e">The wide path, src/sx1262_wide.c. Input is 2.5 MB/s, output 16-bit I/Q.</text>

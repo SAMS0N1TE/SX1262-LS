@@ -21,7 +21,7 @@ size_t sx_freq_from_iq8(const int8_t *iq, size_t pairs, uint32_t rate, int16_t *
         if (p < least) least = p;
         if (p > most) most = p;
     }
-    /* 2 dB of level, or the steps small samples are rounded to. */
+    /* 2 dB of envelope variation, or the quantization of small samples. */
     const float lo = sqrtf((float)least), hi = sqrtf((float)most);
     *why = REFUSED[1];
     if (lo < hi * 0.79f && hi - lo > 2) return 0;
@@ -29,7 +29,7 @@ size_t sx_freq_from_iq8(const int8_t *iq, size_t pairs, uint32_t rate, int16_t *
     const double each = (double)rate / SX_FREQ_RATE, turn = 6.283185307179586;
     size_t m = (size_t)((double)(last - first) / each), at = first;
     if (m > cap) m = cap;
-    double phase = 0, before = 0, step = 0;      /* phase of sample `at`, and what the next one adds */
+    double phase = 0, before = 0, step = 0;      /* phase of sample `at` and the increment to the next */
     double carry = 0;
     for (size_t k = 0; k < m; k++) {
         const double p = first + (k + 1) * each;
@@ -42,7 +42,7 @@ size_t sx_freq_from_iq8(const int8_t *iq, size_t pairs, uint32_t rate, int16_t *
             phase += step; at++;
         }
         const double now = phase + (p - (double)at) * step;
-        /* What rounding leaves over goes into the next one: the phase stays right. */
+        /* Carry the rounding error into the next value to keep phase continuous. */
         const double want = (now - before) / turn * SX_FREQ_RATE / SX_FREQ_HZ + carry;
         before = now;
         const double v = rint(want);
@@ -54,7 +54,7 @@ size_t sx_freq_from_iq8(const int8_t *iq, size_t pairs, uint32_t rate, int16_t *
     return m;
 }
 
-/* One step of the synthesizer is 32 MHz / 2^25, so 2 Hz is 2.097 of them. */
+/* The PLL step is 32 MHz / 2^25, so 2 Hz is 2.097 steps. */
 void sx_freq_write(uint8_t spi[6], int16_t value)
 {
     const uint32_t step = (uint32_t)(65536 + (value * 68719 >> 15));

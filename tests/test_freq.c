@@ -1,4 +1,4 @@
-/* sx1262_freq.c: right to a few Hz, right in phase, and only for a steady level. */
+/* sx1262_freq.c: frequency within a few Hz, continuous phase, constant envelope only. */
 #include <math.h>
 #include <stdint.h>
 #include <string.h>

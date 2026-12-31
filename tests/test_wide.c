@@ -1,5 +1,5 @@
-/* sx1262_wide.c, fed with photographs of a modelled chip: the sign of I on MISO
-   while BUSY is high, of Q while it is low. */
+/* sx1262_wide.c against a simulated chip that outputs the sign of I on MISO while
+   BUSY is high and of Q while it is low. */
 #include <math.h>
 #include <stdint.h>
 #include <string.h>
@@ -8,7 +8,7 @@
 
 #define PI 3.14159265358979
 enum { PAIRS = 4096, SKIP = 64 };
-static uint8_t photo[PAIRS * SX_WIDE_BYTES * SX_WIDE_DEC];
+static uint8_t pins[PAIRS * SX_WIDE_BYTES * SX_WIDE_DEC];
 static int16_t out[PAIRS * 2];
 
 static double gauss(void) { const double u = uniform(), v = uniform(); return sqrt(-2 * log(u)) * cos(2 * PI * v); }
@@ -21,8 +21,8 @@ static void feed(uint32_t seed, double hz, double amp, double noise)
     rng_state = seed * 7919 + 1;
     long seen = -1;
     int i = 1, q = 1;
-    memset(photo, 0, sizeof photo);
-    for (long n = 0; n < (long)sizeof photo * 4; n++) {
+    memset(pins, 0, sizeof pins);
+    for (long n = 0; n < (long)sizeof pins * 4; n++) {
         const double t = n / 10e6 * (1 + 13e-6);
         const long sign = (long)(t * 1e6);
         if (sign != seen) {
@@ -31,12 +31,12 @@ static void feed(uint32_t seed, double hz, double amp, double noise)
         }
         const double b = t * 16e6;
         const int busy = b - floor(b) < 0.5;
-        photo[n / 4] |= (uint8_t)(((busy ? i : q) | busy << 1) << (n % 4 * 2));
+        pins[n / 4] |= (uint8_t)(((busy ? i : q) | busy << 1) << (n % 4 * 2));
     }
-    /* In uneven pieces: the state carries over. */
+    /* Uneven block sizes: state must carry over. */
     for (unsigned at = 0, step = 64; at < PAIRS; at += step, step = step == 64 ? 192 : 64) {
         if (step > PAIRS - at) step = PAIRS - at;
-        sx_wide_block(&s, photo + at * SX_WIDE_BYTES * SX_WIDE_DEC, out + 2 * at, step);
+        sx_wide_block(&s, pins + at * SX_WIDE_BYTES * SX_WIDE_DEC, out + 2 * at, step);
     }
 }
 static double level(double hz)
@@ -65,7 +65,7 @@ static double beside_db(double hz, double off)
 
 int main(void)
 {
-    /* A carrier lands on its offset and side. */
+    /* Correct frequency offset and sideband. */
     static const double AT[] = { -30000, -12500, 0, 7000, 30000 };
     for (unsigned k = 0; k < sizeof AT / sizeof AT[0]; k++) {
         feed(1, AT[k], 1, 0.1);
@@ -74,7 +74,7 @@ int main(void)
         if (AT[k] != 0) CHECK(level(-AT[k]) < in / 30);
         CHECK(rms() < in * 1.2);
     }
-    /* One outside the channel is kept out. */
+    /* Out-of-channel rejection. */
     feed(2, 0, 1, 0.1);
     const double in = rms();
     feed(2, 95000, 1, 0.1);
@@ -91,28 +91,28 @@ int main(void)
         if (!k) CHECK(now < 1000);
     }
     CHECK(last > 4000);
-    /* The known fault: a strong neighbour takes the limiter over and the noise in the channel drops. */
+    /* Known limit: a strong adjacent signal captures the limiter and suppresses channel noise. */
     feed(4, 5000, 0, 1);
     const double quiet = rms();
     feed(4, 150000, 6, 1);
     printf("wide: noise %.1f dB down beside a strong carrier 150 kHz away\n", 20 * log10(quiet / rms()));
     CHECK(rms() < quiet / 1.4);
-    /* A strong carrier has no skirt. */
+    /* No excess sidebands around a strong carrier. */
     double skirt = 0, away = 0;
     for (uint32_t k = 0; k < 6; k++) {
         feed(20 + k, 5000, 3, 1);
         skirt += beside_db(5000, 1500) / 6; away += beside_db(5000, 30000) / 6;
     }
-    printf("wide: skirt %.1f dB, %.1f dB further off\n", skirt, away);
+    printf("wide: sidebands %.1f dB, far-out noise %.1f dB\n", skirt, away);
     CHECK(skirt < away + 6);
     /* Noise, then a clean carrier: at its height within 25 pairs (200 us). */
     static sx_wide_t s;
     static int16_t key[PAIRS * 2];
     sx_wide_init(&s);
     feed(31, 5000, 0, 1);
-    sx_wide_block(&s, photo, out, PAIRS);
+    sx_wide_block(&s, pins, out, PAIRS);
     feed(32, 5000, 3, 1);
-    sx_wide_block(&s, photo, key, PAIRS);
+    sx_wide_block(&s, pins, key, PAIRS);
     double top = 0, early = 0;
     for (int n = 0; n < 2000; n++) top += hypot(key[2 * (n + 1000)], key[2 * (n + 1000) + 1]) / 2000;
     for (int n = 0; n < 40; n++) early += hypot(key[2 * (n + 25)], key[2 * (n + 25) + 1]) / 40;

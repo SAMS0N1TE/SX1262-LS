@@ -1,5 +1,5 @@
-/* fsk_bits.c: bits out of a 31250 S/s stream, clean, off tune, upside down and
-   from the signs of a noisy carrier; then a real SX1262 recording. */
+/* fsk_bits.c at 31250 S/s: clean, off-frequency, inverted and hard-limited noisy
+   input, then an SX1262 recording. */
 #include <math.h>
 #include <string.h>
 #include "check.h"
@@ -97,7 +97,7 @@ int main(int argc, char **argv)
     CHECK(run(0, 1, false, true, 20) == 0);
     CHECK(run(1500, 1.0001, true, true, 20) == 0);
     const int weak = run(800, 1, false, true, 11);
-    printf("signs at 11 dB: %d wrong of %d\n", weak, BYTES * 8);
+    printf("one-bit input at 11 dB SNR: %d errors in %d bits\n", weak, BYTES * 8);
     CHECK(weak >= 0 && weak < BYTES * 8 / 100);
 
     /* A minute of noise. */

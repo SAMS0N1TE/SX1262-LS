@@ -1,4 +1,4 @@
-"""Shared by the three simulations: a filter, noise behind it, and the sign the SX1262 leaves."""
+"""Shared by the three simulations: channel filter, filtered noise and the hard limiter."""
 import numpy as np
 
 FS = 1_000_000
