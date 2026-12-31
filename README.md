@@ -22,7 +22,7 @@ The I/Q output was found by [Jefferson Pimenta](https://github.com/jeffersonpime
 
 - **Level from one-bit I/Q:** The pins only carry signs, so every signal comes out equally strong. The decoder works the level back out from how much of the power lands in the channel. In simulation it follows a linear receiver within about 2 dB up to 18 dB over the noise. [Undoing the limiter](docs/iq.md#undoing-the-limiter)
 - **What each pin setting does:** All 16 values of the low half of `0x0587`, with both pins sampled at up to 80 MS/s. [Pins](docs/pins.md)
-- **FSK and FM without a gap:** The deviation register follows the signal while the chip sends one endless packet. 500 ms went out unbroken. [Transmitting](docs/transmit.md)
+- **FSK and FM without a gap:** The deviation register follows the signal while the chip sends one endless packet. The longest piece so far is 892 ms with no break. [Transmitting](docs/transmit.md)
 - **Faster sweep:** Retuning without a trip through standby takes 900 µs a bin where it took 1140 µs, and shows 14 to 18 dB more of a steady carrier. [Results](docs/results.md#sweep)
 - **Range outside the datasheet:** The synthesizer locks from 37 to 1447 MHz and from 2624 to 3494 MHz. [Range and gain](research/range-and-gain/README.md)
 
@@ -52,11 +52,11 @@ Writing `0xE4` to register `0x0587` turns BUSY into a 16 MHz clock and puts the 
 
 | Item | State | Guide |
 | --- | --- | --- |
-| Sign I/Q on MISO and BUSY | Published by Jefferson Pimenta, used here on air | [I/Q](docs/iq.md) |
-| 125 kS/s and 31.25 kS/s decoders | Measured on air | [Results](docs/results.md) |
+| Sign I/Q on MISO and BUSY | Published by Jefferson Pimenta, used here on the air | [I/Q](docs/iq.md) |
+| 125 kS/s and 31.25 kS/s decoders | Measured on the air | [Results](docs/results.md) |
 | Undoing the limiter | Simulated, 9 dB seen on a test packet | [I/Q](docs/iq.md#undoing-the-limiter) |
 | Pin table for `0x0587` | Measured | [Pins](docs/pins.md) |
-| Endless FSK and FM sender | Measured on air, read back with a HackRF | [Transmitting](docs/transmit.md) |
+| Endless FSK and FM sender | Measured on the air, read back with a HackRF | [Transmitting](docs/transmit.md) |
 | Range, gain and filter codes | Measured on one board | [Range and gain](research/range-and-gain/README.md) |
 | AM from signs | Simulated, poor: 8 dB SINAD at best | [One bit](research/one-bit/README.md) |
 | AM from power readings | Simulated: 26 dB SINAD at 30 dB SNR | [One bit](research/one-bit/README.md) |
@@ -82,13 +82,13 @@ ctest --test-dir build --output-on-failure
 
 ### sx1262-re by Jefferson Pimenta
 
-[Jefferson Pimenta](https://github.com/jeffersonpimenta)'s MIT-licensed [sx1262-re](https://github.com/jeffersonpimenta/sx1262-re) is where the SX1262's I/Q comes from. He found the pins and registers we use:
+[Jefferson Pimenta](https://github.com/jeffersonpimenta)'s MIT-licensed [sx1262-re](https://github.com/jeffersonpimenta/sx1262-re) is where the SX1262's I/Q comes from. These parts are from that project:
 
 - Register `0x0587` with the sign I/Q (`0x44`) and the converter bits (`0x47`)
 - The sign rate for each filter width
 - Fast power readings from `0x08BE`, gain control at `0x089F`, retuning in receive through `0x088B` to `0x088E`
 
-His [project notes](https://github.com/jeffersonpimenta/sx1262-re/blob/master/docs/STATE.md) go much further into the chip. The code here is our own.
+The [project notes](https://github.com/jeffersonpimenta/sx1262-re/blob/master/docs/STATE.md) go much further into the chip. The code here is our own.
 
 ### sx1262-adsb by antirez
 

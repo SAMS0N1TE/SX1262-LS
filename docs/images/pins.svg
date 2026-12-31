@@ -40,7 +40,7 @@
 <text x="110" y="208" font-size="12" font-weight="400" text-anchor="start" fill="#52514e">Filled is a positive sign. A new pair comes every 1 us (467 kHz filter) or 4 us (117 kHz); fewer clocks are drawn.</text>
 <rect x="30" y="252" width="152" height="104" rx="4" fill="#fff" stroke="#c9c8c0"/>
 <rect x="30" y="252" width="152" height="5" rx="2" fill="#2a78d6"/>
-<text x="44" y="284" font-size="16" font-weight="600" text-anchor="start" fill="#0b0b0b">Photograph</text>
+<text x="44" y="284" font-size="16" font-weight="600" text-anchor="start" fill="#0b0b0b">Sample</text>
 <text x="44" y="307" font-size="13" font-weight="400" text-anchor="start" fill="#52514e">both pins</text>
 <text x="44" y="340" font-size="14" font-weight="600" text-anchor="start" fill="#0b0b0b">10 MS/s</text>
 <rect x="207" y="252" width="152" height="104" rx="4" fill="#fff" stroke="#c9c8c0"/>

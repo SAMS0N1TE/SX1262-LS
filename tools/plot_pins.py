@@ -27,7 +27,7 @@ for i, q in signs:
     x += 2 * half
 out.append(f'<path d="{" ".join(clock)}" fill="none" stroke="{INK}" stroke-width="2"/>')
 text(left, 208, "Filled is a positive sign. A new pair comes every 1 us (467 kHz filter) or 4 us (117 kHz); fewer clocks are drawn.", 12)
-steps = (("Photograph", "both pins", "10 MS/s"), ("Vote", "twenty to a pair", "500 kS/s"), ("Mix", "62.5 kHz up", "500 kS/s"),
+steps = (("Sample", "both pins", "10 MS/s"), ("Vote", "twenty to a pair", "500 kS/s"), ("Mix", "62.5 kHz up", "500 kS/s"),
          ("Filter", "64 taps, 1 in 4", "125 kS/s"), ("Undo limiter", "level from share", "125 kS/s"))
 wide, gap = 152, 25
 for n, (a, b, c) in enumerate(steps):

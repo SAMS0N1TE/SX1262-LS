@@ -15,7 +15,7 @@ Both pins sampled at up to 80 MS/s in continuous FSK receive, 0.8 ms at a time.
 | `7` | 32 MHz clock | Rare pulses, high 1.3 % of the time |
 | `9` | 35.63 MHz clock, the same at 300, 480 and 868 MHz | 32 MHz clock |
 
-`4` and `7` were published by [Jefferson Pimenta](https://github.com/jeffersonpimenta/sx1262-re). With `7` his converter bits come out on DIO1. DIO1 sits behind an I/O expander on our board, so we could not capture it.
+`4` and `7` were published by [Jefferson Pimenta](https://github.com/jeffersonpimenta/sx1262-re). With `7` the converter bits come out on DIO1. DIO1 sits behind an I/O expander on our board, so we could not capture it.
 
 ## Notes
 
