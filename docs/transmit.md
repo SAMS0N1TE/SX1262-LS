@@ -45,6 +45,7 @@ This covers voice FM and FSK up to about 4800 baud.
 ## Limits
 
 - Constant envelope only, which excludes AM, OOK and QPSK. LoRa is not supported either.
+- Writing `0x06BB` extends the packet, not its data. On an SX1262 in a Station G2, a 255-byte packet extended this way sent its 255 bytes correctly and then repeated the last one up to the end of the packet, although the buffer had been refilled. The all-ones payload used here hides this. ([Measurement](https://github.com/cfbird/opv-g2/blob/main/docs/sx1262.md#a-packet-without-an-end-why-it-works-for-them-and-not-for-us))
 - Some updates closer together than 40 µs are dropped.
 - Replays have only been verified with a HackRF, not with a commercial receiver.
 
